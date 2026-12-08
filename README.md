@@ -24,12 +24,12 @@
 
 **Контейнеры:** Docker, docker-compose
 
-**Сети:** TCP/IP, DNS, маршрутизация, iptables, OpenVPN, Squid
+**Сети:** TCP/IP, DNS, маршрутизация, iptables, OpenVPN, Squid, Kaspersky Web Traffic Security (KWTS)
 
 **Аутентификация:** Samba AD DC, LDAP, Kerberos, SSSD, winbind, JWT
 
 **Сервисы:** Nextcloud + Collabora, GitLab, Gitea, ClickHouse,
-MinIO, Portainer, Rocket.Chat
+MinIO, Portainer, Rocket.Chat, Kaspersky Web Traffic Security (KWTS)
 
 **Веб:** Nginx, Python (FastAPI), React, SQLite
 
@@ -90,6 +90,16 @@ SQL Management Studio, Mango (АТС), СКУД, СВН
 ### Squid + ufdbGuard
 - Squid из репозитория, ufdbGuard собран из исходников.
 - Настроил фильтрацию по чёрным спискам.
+
+
+### Развёртывание и настройка Kaspersky Web Traffic Security (KWTS
+- Развернул кластер из двух узлов (VMware, ISO) в DMZ для защиты HTTP/HTTPS-трафика.
+- Настроил сетевую инфраструктуру: статические IP, маршрутизацию, DNS.
+- Синхронизировал узлы кластера, активировал лицензию, загрузил базы.
+- Настроил расшифровку TLS/SSL на базе корпоративного сертификата.
+- Создал правила обхода (Bypass) для доверенных IP-адресов.
+- Изучил поведение кластера при отказе управляющего узла (ручная смена роли).
+- Согласовал размещение в DMZ и отказоустойчивость каналов с сетевой командой.
 
 ### Резервное копирование doc3files
 - Ко мне обратились 1С-ники с задачей: копировать файлы
